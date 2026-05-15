@@ -19,10 +19,12 @@
       <span class="mood-tag"><%= entry.mood %></span>
       <p class="entry-date">
         <%= entry.createdAt.toLocaleDateString('en-US', {
+          timeZone: 'America/New_York',
           weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
         }) %>
         at
         <%= entry.createdAt.toLocaleTimeString('en-US', {
+          timeZone: 'America/New_York',
           hour: 'numeric', minute: '2-digit'
         }) %>
       </p>

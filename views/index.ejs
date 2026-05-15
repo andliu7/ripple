@@ -45,10 +45,12 @@
         <div class="card-body">
           <p class="card-date">
             <%= entry.createdAt.toLocaleDateString('en-US', {
+              timeZone: 'America/New_York',
               weekday: 'long', month: 'long', day: 'numeric'
             }) %>
             &nbsp;|&nbsp;
             <%= entry.createdAt.toLocaleTimeString('en-US', {
+              timeZone: 'America/New_York',
               hour: 'numeric', minute: '2-digit'
             }) %>
           </p>
