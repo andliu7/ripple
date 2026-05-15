@@ -1,0 +1,49 @@
+<%- include('partials/header', { pageTitle: entry.title + ' — Ripple' }) %>
+
+<section class="entry-detail fade-in">
+  <div class="entry-nav">
+    <a href="/" class="back-link">← All Entries</a>
+  </div>
+
+  <% if (entry.imageUrl) { %>
+    <div class="entry-hero-image">
+      <img src="<%= entry.imageUrl %>" alt="<%= entry.imageAlt %>" />
+      <% if (entry.photographerName) { %>
+        <p class="photo-credit-hero">Photo by <%= entry.photographerName %> on Unsplash</p>
+      <% } %>
+    </div>
+  <% } %>
+
+  <div class="entry-content">
+    <div class="entry-meta">
+      <span class="mood-tag"><%= entry.mood %></span>
+      <p class="entry-date">
+        <%= entry.createdAt.toLocaleDateString('en-US', {
+          weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+        }) %>
+        at
+        <%= entry.createdAt.toLocaleTimeString('en-US', {
+          hour: 'numeric', minute: '2-digit'
+        }) %>
+      </p>
+    </div>
+
+    <h1 class="entry-title"><%= entry.title %></h1>
+
+    <div class="entry-body">
+      <% entry.reflection.split('\n').forEach(para => { %>
+        <% if (para.trim()) { %>
+          <p><%= para %></p>
+        <% } %>
+      <% }) %>
+    </div>
+
+    <form action="/entries/<%= entry._id %>/delete" method="POST" class="delete-form-detail">
+      <button type="submit" class="btn-delete-full" onclick="return confirm('Delete this entry permanently?')">
+        Delete Entry
+      </button>
+    </form>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

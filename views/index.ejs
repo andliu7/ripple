@@ -1,0 +1,76 @@
+<%- include('partials/header', { pageTitle: 'Ripple — Dashboard' }) %>
+
+<!-- Hero / Prompt Banner -->
+<section class="hero fade-in">
+  <p class="prompt-label">Today's Reflection Prompt</p>
+  <h2 class="prompt-text">"<%= randomPrompt %>"</h2>
+  <a href="/new" class="btn-primary">Begin Writing</a>
+</section>
+
+<% if (error) { %>
+  <div class="alert"><%= error %></div>
+<% } %>
+
+<!-- Entry Feed -->
+<section class="entries-section">
+  <h3 class="section-title">
+    <% if (entries.length === 0) { %>
+      Your journal is empty — start with your first entry.
+    <% } else { %>
+      <%= entries.length %> <%= entries.length === 1 ? 'Entry' : 'Entries' %>
+    <% } %>
+  </h3>
+
+  <div class="card-grid">
+    <% entries.forEach((entry, i) => { %>
+      <article class="card fade-in-up" style="animation-delay: <%= i * 0.08 %>s">
+
+        <% if (entry.imageUrl) { %>
+          <div class="card-image-wrap">
+            <img
+              src="<%= entry.imageUrl %>"
+              alt="<%= entry.imageAlt %>"
+              class="card-image"
+              loading="lazy"
+            />
+            <span class="mood-badge"><%= entry.mood %></span>
+          </div>
+        <% } else { %>
+          <div class="card-image-wrap card-image-placeholder">
+            <span class="mood-badge"><%= entry.mood %></span>
+            <span class="placeholder-icon">✦</span>
+          </div>
+        <% } %>
+
+        <div class="card-body">
+          <p class="card-date">
+            <%= entry.createdAt.toLocaleDateString('en-US', {
+              weekday: 'long', month: 'long', day: 'numeric'
+            }) %>
+            &nbsp;|&nbsp;
+            <%= entry.createdAt.toLocaleTimeString('en-US', {
+              hour: 'numeric', minute: '2-digit'
+            }) %>
+          </p>
+          <h2 class="card-title"><%= entry.title %></h2>
+          <p class="card-reflection">
+            <%= entry.reflection.length > 180
+              ? entry.reflection.substring(0, 180) + '…'
+              : entry.reflection %>
+          </p>
+          <div class="card-actions">
+            <a href="/entries/<%= entry._id %>" class="btn-link">Read more →</a>
+            <form action="/entries/<%= entry._id %>/delete" method="POST" class="delete-form">
+              <button type="submit" class="btn-delete" onclick="return confirm('Delete this entry?')">✕</button>
+            </form>
+          </div>
+          <% if (entry.photographerName) { %>
+            <p class="photo-credit">Photo by <%= entry.photographerName %> on Unsplash</p>
+          <% } %>
+        </div>
+      </article>
+    <% }) %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

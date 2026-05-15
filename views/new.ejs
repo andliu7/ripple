@@ -1,0 +1,61 @@
+<%- include('partials/header', { pageTitle: 'New Entry — Ripple' }) %>
+
+<section class="form-page fade-in">
+  <div class="form-header">
+    <a href="/" class="back-link">← Back</a>
+    <h1 class="form-title">New Entry</h1>
+    <p class="form-prompt">Not sure what to write? Try: <em>"<%= randomPrompt %>"</em></p>
+  </div>
+
+  <% if (error) { %>
+    <div class="alert"><%= error %></div>
+  <% } %>
+
+  <form action="/entries" method="POST" class="journal-form" id="journalForm">
+
+    <div class="form-group">
+      <label for="title">Entry Title</label>
+      <input
+        type="text"
+        id="title"
+        name="title"
+        placeholder="Give this moment a name…"
+        required
+        maxlength="100"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="mood">Mood Keyword</label>
+      <input
+        type="text"
+        id="mood"
+        name="mood"
+        placeholder="e.g. peaceful, energized, melancholy, hopeful…"
+        required
+      />
+      <small>This word finds your photo from Unsplash.</small>
+    </div>
+
+    <div class="form-group">
+      <label for="reflection">Your Reflection</label>
+      <textarea
+        id="reflection"
+        name="reflection"
+        rows="8"
+        placeholder="Write freely. This is just for you…"
+        required
+      ></textarea>
+    </div>
+
+    <div class="form-submit-row">
+      <button type="submit" class="btn-primary btn-submit" id="submitBtn">
+        <span class="btn-text">Save Entry</span>
+        <span class="btn-loading hidden">Finding your photo…</span>
+      </button>
+    </div>
+
+  </form>
+</section>
+
+<%- include('partials/footer') %>
